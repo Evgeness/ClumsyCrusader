@@ -37,12 +37,17 @@ public class SkeletonScript : MonoBehaviour
     }
 
     private IEnumerator SwingSword()
-    {
-        swing.SetActive(true); 
-        yield return new WaitForSeconds(0.5f);
+    {   
+        if(canHit)
+        {
+            swing.SetActive(true); 
+            yield return new WaitForSeconds(0.5f);
 
-        swing.SetActive(false);
-        yield return new WaitForSeconds(0.5f);
+            swing.SetActive(false);
+            yield return new WaitForSeconds(0.5f);
+
+        }
+      
         
     }
 

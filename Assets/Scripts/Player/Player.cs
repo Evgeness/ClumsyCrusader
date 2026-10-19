@@ -1,19 +1,24 @@
 using System.Collections;
+using System.Data;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
     [SerializeField] private GameObject swing;
+    private bool canhit;
     void Start()
     {
        swing.SetActive(false);
        StartCoroutine(SwingSword());
+       canhit = true;
     }
 
     
-    void Update()
+    void FixedUpdate()
     {
        OnMouseDrag();
+
+       Debug.LogFormat($"меня могут ударить?:{canhit}");
     }
 
     private void OnMouseDrag() 
@@ -38,28 +43,34 @@ public class Player : MonoBehaviour
         while(true)
         {
             swing.SetActive(true); 
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.3f);
 
             swing.SetActive(false);
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSeconds(0.3f);
         }
+    }
+
+    private IEnumerator TakeDamage()
+    {
+        if(canhit)
+        {
+            canhit = false;
+            yield return new WaitForSeconds(2f);
+            canhit = true;
+        }
+       
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.CompareTag("BoomArea"))
+        if(collision.CompareTag("BoomArea") || collision.CompareTag("FireBall") || collision.CompareTag("SkeletonSwing"))
         {
-            PlayerManager.instance.lives -= 1;
-        }
+            if(canhit == true)
+            {
+              PlayerManager.instance.lives -= 1;
+            }
 
-        if(collision.CompareTag("FireBall"))
-        {
-            PlayerManager.instance.lives -= 1;
-        }
-
-        if(collision.CompareTag("SkeletonSwing"))
-        {
-            PlayerManager.instance.lives -= 1;
+            StartCoroutine(TakeDamage());
         }
     }
 }

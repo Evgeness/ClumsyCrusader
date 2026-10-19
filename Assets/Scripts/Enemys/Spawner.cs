@@ -17,6 +17,7 @@ public class Spawner : MonoBehaviour
     {   
         if(_canSpawn == true)
         SpawnerSystem();
+        
 
         if(GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
         _canSpawn = true;
