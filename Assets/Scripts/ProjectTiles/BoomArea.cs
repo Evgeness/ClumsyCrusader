@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class BoomArea : MonoBehaviour
 {
-    void Start()
+    public void Boom()
     {
-       Destroy(gameObject, 1f); 
+        Destroy(gameObject);
     }
+
 }
