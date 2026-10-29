@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Data;
 using UnityEngine;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class Player : MonoBehaviour
 {
@@ -14,30 +16,50 @@ public class Player : MonoBehaviour
        canhit = true;
     }
 
+    private void OnEnable()
+    {
+        EnhancedTouchSupport.Enable();
+    #if UNITY_EDITOR
+        UnityEngine.InputSystem.EnhancedTouch.TouchSimulation.Enable();
+    #endif
+    }
+    private void OnDisable() => EnhancedTouchSupport.Disable();
+
     
     void FixedUpdate()
     {
-       OnMouseDrag();
+       OnTouchDrag();
+    //    OnMouseDrag();
 
        Debug.LogFormat($"меня могут ударить?:{canhit}");
     }
 
-    private void OnMouseDrag() 
+    private void OnTouchDrag() 
     {
-        Vector3 mousePosition = Input.mousePosition;
+        if(Touch.activeFingers.Count == 0) return;
 
-        // Проверяем, что координаты не бесконечны и не NaN
-        if (float.IsInfinity(mousePosition.x) || float.IsInfinity(mousePosition.y) ||
-            float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
-        {
-            return; // Пропускаем этот кадр
-        }
+        Vector2 screenPos = Touch.activeTouches[0].screenPosition;
+        Vector3 world = Camera.main.ScreenToWorldPoint(
+            new Vector3(screenPos.x, screenPos.y, -Camera.main.transform.position.z));
+        transform.position = new Vector3(world.x, world.y, transform.position.z);
 
-
-        mousePosition.z = -Camera.main.transform.position.z;
-        Vector3 target = Camera.main.ScreenToWorldPoint(mousePosition);
-        transform.position = new Vector3(target.x, target.y, transform.position.z);
     }
+
+    // private void OnMouseDrag()
+    // {
+    //         Vector3 mousePosition = Input.mousePosition;
+
+    //         // Проверяем, что координаты не бесконечны и не NaN
+    //         if (float.IsInfinity(mousePosition.x) || float.IsInfinity(mousePosition.y) ||
+    //             float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
+    //         {
+    //             return; // Пропускаем этот кадр
+    //         }
+
+    //         mousePosition.z = -Camera.main.transform.position.z;
+    //         Vector3 target = Camera.main.ScreenToWorldPoint(mousePosition);
+    //         transform.position = new Vector3(target.x, target.y, transform.position.z);
+    // }
 
     private IEnumerator SwingSword()
     {
