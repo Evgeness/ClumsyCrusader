@@ -4,31 +4,37 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     public int playerScore;
-    public float levels;
+    public int scoreRecord;
     public int lives;
     public static PlayerManager instance;
 
-    private bool hasEnemys = true;
+    void Awake()
+    { 
+      if(instance != null)
+      {
+        Destroy(gameObject);
+        return;
+      }
 
-    void Start()
-    {
-        instance = this;
-        lives = 3;
+      lives = 3;
+
+      instance = this;
+      DontDestroyOnLoad(gameObject);
+      scoreRecord = PlayerPrefs.GetInt("Points", 0);
     }
 
-    void Update()
+  public void SavePoints()
+  {
+    if(playerScore > scoreRecord)
     {
-        if(GameObject.FindGameObjectsWithTag("Enemy").Length > 0)
-        {
-          hasEnemys = true; 
-        }
+      scoreRecord = playerScore;
+      PlayerPrefs.SetInt("Points", scoreRecord);
+      PlayerPrefs.Save();
+    }    
+  }
 
-        if(GameObject.FindGameObjectsWithTag("Enemy").Length == 0)
-        {
-          hasEnemys = false; 
-        }
-    
-        if(hasEnemys == false)
-        levels++;
-    }
+  public void DeleteRecord()
+  {
+    PlayerPrefs.DeleteKey("Points");
+  }
 }

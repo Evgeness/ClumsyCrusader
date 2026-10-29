@@ -6,9 +6,10 @@ public class Player : MonoBehaviour
 {
     [SerializeField] private GameObject swing;
     private bool canhit;
-    void Start()
+    void Awake()
     {
        swing.SetActive(false);
+       PlayerManager.instance.lives = 3;
        StartCoroutine(SwingSword());
        canhit = true;
     }

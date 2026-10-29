@@ -8,6 +8,8 @@ public class SceneChanger : MonoBehaviour
     public void ChangeScene()
     {
         SceneManager.LoadScene(sceneName);
+        PlayerManager.instance.SavePoints();
+        PlayerManager.instance.playerScore = 0;
         Time.timeScale = 1f;
     }
 }
