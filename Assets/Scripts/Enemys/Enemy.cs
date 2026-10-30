@@ -20,6 +20,8 @@ public class Enemy : MonoBehaviour
             Destroy(gameObject);
             PlayerManager.instance.playerScore += 100;
         }
+
+     
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -29,6 +31,8 @@ public class Enemy : MonoBehaviour
         {
           enemyHealth -= 1;
           enemyBody.AddForce(Vector2.up.normalized * pushForce, ForceMode2D.Impulse);
+          SoundManager.instance.SoundPlay();
+
           canHit = false;
         }
 

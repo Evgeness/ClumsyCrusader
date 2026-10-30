@@ -5,6 +5,8 @@ public class MagicanScript : MonoBehaviour
 {
     [SerializeField] private Transform shootPosition;
     [SerializeField] private GameObject fireball;
+    [SerializeField] private AudioClip shootSound;
+    [SerializeField] private AudioSource shootSource;
 
     private bool _canShoot;
 
@@ -38,6 +40,11 @@ public class MagicanScript : MonoBehaviour
     private void Shoot()
     {
         Instantiate(fireball, shootPosition.position, shootPosition.rotation);
+
+        if(shootSource.isPlaying)
+        return;
+
+        shootSource.PlayOneShot(shootSound);
     }
 
     private IEnumerator CastFireBall()

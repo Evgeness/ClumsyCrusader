@@ -29,7 +29,7 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
        OnTouchDrag();
-    //    OnMouseDrag();
+       OnMouseDrag();
 
        Debug.LogFormat($"меня могут ударить?:{canhit}");
     }
@@ -45,21 +45,21 @@ public class Player : MonoBehaviour
 
     }
 
-    // private void OnMouseDrag()
-    // {
-    //         Vector3 mousePosition = Input.mousePosition;
+    private void OnMouseDrag()
+    {
+            Vector3 mousePosition = Input.mousePosition;
 
-    //         // Проверяем, что координаты не бесконечны и не NaN
-    //         if (float.IsInfinity(mousePosition.x) || float.IsInfinity(mousePosition.y) ||
-    //             float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
-    //         {
-    //             return; // Пропускаем этот кадр
-    //         }
+            // Проверяем, что координаты не бесконечны и не NaN
+            if (float.IsInfinity(mousePosition.x) || float.IsInfinity(mousePosition.y) ||
+                float.IsNaN(mousePosition.x) || float.IsNaN(mousePosition.y))
+            {
+                return; // Пропускаем этот кадр
+            }
 
-    //         mousePosition.z = -Camera.main.transform.position.z;
-    //         Vector3 target = Camera.main.ScreenToWorldPoint(mousePosition);
-    //         transform.position = new Vector3(target.x, target.y, transform.position.z);
-    // }
+            mousePosition.z = -Camera.main.transform.position.z;
+            Vector3 target = Camera.main.ScreenToWorldPoint(mousePosition);
+            transform.position = new Vector3(target.x, target.y, transform.position.z);
+    }
 
     private IEnumerator SwingSword()
     {
