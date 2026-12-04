@@ -10,4 +10,4 @@ A 2D game where you kill enemies to rack up an infinite score, controlling a gho
 - **Engine:** Unity 6
 - **Language:** C#
 
-скачать билд из [Releases].
+скачать билд из [Releases](../../releases).
