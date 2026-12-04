@@ -1,4 +1,4 @@
-# 🎮 <Clumsy crusader>
+# 🎮 Clumsy crusader
 
 A 2D game where you kill enemies to rack up an infinite score, controlling a ghost that maneuvers a clumsy crusader.
 
